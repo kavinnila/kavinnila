@@ -1,0 +1,56 @@
+import { n as ev_adoption_default, r as resume_screening_default, t as chennai_metro_default } from "./resume-screening-B82ZILVl.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/dataScience-B_PiSbgw.js
+var ds_network_default = "/assets/ds-network-_LmakCEj.jpg";
+var ai_layoffs_default = "/assets/ai-layoffs-CzXPkcBy.jpg";
+/** Edit weekly: data science practice copy and project list. */
+var dataScienceIntro = {
+	eyebrow: "Practice",
+	title: "Data Science.",
+	lead: "Applied ML and analysis — forecasting, clustering, retrieval-augmented generation, and interest on LLM evaluation for Indic languages, LLM-as-a-Judge.",
+	heroImage: ds_network_default,
+	heroAlt: "Faint network of light points connected by thin lines on deep black"
+};
+var dataScienceProjects = [
+	{
+		id: "ev-adoption-nitt",
+		title: "Electric Vehicle Adoption in India",
+		client: "National Institute of Technology, Tiruchirappalli",
+		year: "2021",
+		discipline: "Machine Learning & Data Analysis",
+		summary: "Developed ML models in Python (Scikit-Learn, TensorFlow) analyzing consumer behavior and adoption inclination for EVs in India. Conducted data visualization in Tableau and presented key insights to domain academicians.",
+		image: ev_adoption_default,
+		alt: "Hand drawn ink scatter plot and trend curve on warm paper beside two loupes"
+	},
+	{
+		id: "chennai-metro-demand",
+		title: "Demand Prediction for Chennai Metro Facility",
+		client: "Chennai Metro Rail Corporation",
+		year: "2021",
+		discipline: "Machine Learning & Deep Learning",
+		summary: "Linear Regression and ANN models predicting Chennai Metro station demand to pinpoint low-performing stops. Applied log transformations and handled outliers in Scikit-Learn to hit an RMSE of 0.55, then improved performance to 0.29 using Keras.",
+		image: chennai_metro_default,
+		alt: "Printed model report with a small ink and ochre scatter chart on a wooden table"
+	},
+	{
+		id: "automated-resume-screening",
+		title: "Automated Resume Screening with NLP",
+		client: "Personal Project",
+		year: "2023",
+		discipline: "Natural Language Processing",
+		summary: "Objective resume screening system trained on 2,300+ resumes using TF-IDF cosine similarity for dataset labeling. Feature extraction via Word2Vec combined with SVM, Bi-LSTM, and BERT modeling achieved a top F1-score of 0.74.",
+		image: resume_screening_default,
+		alt: "Laptop showing a minimal black and white analytics dashboard on a pale oak table"
+	},
+	{
+		id: "ai-layoffs-postgresql",
+		title: "AI Impact on Job Market & Tech Layoffs",
+		client: "Personal Project",
+		year: "2024",
+		discipline: "Database Engineering & SQL Analytics",
+		summary: "End-to-end PostgreSQL pipeline converting raw Kaggle datasets into a clean relational schema across 23 industries. Utilized complex joins and window functions (rankings, running totals) to quantify hiring/layoff velocity amid AI adoption.",
+		image: ai_layoffs_default,
+		alt: "Laptop showing a minimal black and white analytics dashboard on a pale oak table"
+	}
+];
+//#endregion
+export { dataScienceProjects as n, dataScienceIntro as t };

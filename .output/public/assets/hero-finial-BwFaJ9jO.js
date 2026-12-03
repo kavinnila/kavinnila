@@ -1,0 +1,1 @@
+var e=`/assets/hero-finial-DmdYPFZs.jpg`;export{e as t};

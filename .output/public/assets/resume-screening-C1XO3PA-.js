@@ -1,0 +1,1 @@
+var e=`/assets/ev-adoption-BgWAT7lS.jpg`,t=`/assets/chennai-metro-eF4fhzvZ.jpg`,n=`/assets/resume-screening-B5LIcd3o.jpg`;export{t as n,e as r,n as t};
