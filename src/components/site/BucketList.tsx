@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { Section } from "@/components/site/Layout";
-import { bucketList, bucketListIntro } from "@data/bucketList";
+import { bucketList, bucketListIntro } from "@/data/bucketList";
 
 
 export function BucketList() {
