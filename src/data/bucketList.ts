@@ -14,6 +14,7 @@ export const bucketListIntro = {
 export const bucketList: BucketItem[] = [
   { title: "Photograph the northern lights", note: "Placeholder", done: false },
   { title: "Publish BookMini", note: "Placeholder", done: false },
-  { title: "Hold a solo exhibition", note: "Placeholder", done: false },
+  { title: "Solo trip", note: "Placeholder", done: false },
   { title: "Ship an open-source data project", note: "Placeholder", done: true },
+  { title: "Experience a snow-ridden winter", note: "Placeholder", done: true },
 ];
