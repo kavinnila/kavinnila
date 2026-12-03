@@ -8,6 +8,7 @@ import { featured, heroImage, featuredProject } from "@/data/works";
 import { HomeSignOff } from "@/components/site/HomeSignOff";
 import { sortedPosts } from "@/data/posts";
 import { site } from "@/data/site";
+import { BucketList } from "@/components/site/BucketList";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,7 +36,7 @@ const sections = [
   { label: "Data Science", to: "/data-science", note: "Forecasting, analysis, handover" },
   { label: "Design | Art", to: "/design", note: "Identity, print, drawing" },
   { label: "Photography", to: "/photography", note: "Field work & still life" },
-  { label: "BookMini", to: "/bookmini", note: "Quiet Light, first edition" },
+  // { label: "BookMini", to: "/bookmini", note: "Quiet Light, first edition" },
   { label: "Store", to: "/store", note: "Prints, files & editions" },
 ];
 
@@ -92,7 +93,8 @@ function Home() {
 
       {/* Section row — the five doors */}
       <Section className="mt-20">
-        <ul className="hairline-top grid grid-cols-2 gap-x-6 gap-y-8 pt-8 lg:grid-cols-5">
+        {/* <ul className="hairline-top grid grid-cols-2 gap-x-6 gap-y-8 pt-8 lg:grid-cols-5"> */}
+        <ul className="hairline-top grid grid-cols-2 gap-x-6 gap-y-8 pt-8 lg:grid-cols-4">
           {sections.map((s) => (
             <li key={s.to}>
               <Link to={s.to as any} className="group block">
@@ -192,7 +194,7 @@ function Home() {
           </Link>
         </div>
       </Section>
-
+      <BucketList />
       <HomeSignOff />
     </Layout>
   );

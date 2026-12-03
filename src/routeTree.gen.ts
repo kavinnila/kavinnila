@@ -20,6 +20,7 @@ import { Route as DesignRouteImport } from './routes/design'
 import { Route as PhotographyRouteImport } from './routes/photography'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as DataScienceSlugRouteImport } from './routes/data-science.$slug'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 
@@ -78,6 +79,11 @@ const StoreRoute = StoreRouteImport.update({
   path: '/store',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DataScienceSlugRoute = DataScienceSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => DataScienceRoute,
+} as any)
 const JournalIndexRoute = JournalIndexRouteImport.update({
   id: '/journal/',
   path: '/journal/',
@@ -96,11 +102,12 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/bookmini': typeof BookminiRoute
   '/contact': typeof ContactRoute
-  '/data-science': typeof DataScienceRoute
+  '/data-science': typeof DataScienceRouteWithChildren
   '/design': typeof DesignRoute
   '/photography': typeof PhotographyRoute
   '/portfolio': typeof PortfolioRoute
   '/store': typeof StoreRoute
+  '/data-science/$slug': typeof DataScienceSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/': typeof JournalIndexRoute
 }
@@ -111,11 +118,12 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/bookmini': typeof BookminiRoute
   '/contact': typeof ContactRoute
-  '/data-science': typeof DataScienceRoute
+  '/data-science': typeof DataScienceRouteWithChildren
   '/design': typeof DesignRoute
   '/photography': typeof PhotographyRoute
   '/portfolio': typeof PortfolioRoute
   '/store': typeof StoreRoute
+  '/data-science/$slug': typeof DataScienceSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal': typeof JournalIndexRoute
 }
@@ -127,11 +135,12 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/bookmini': typeof BookminiRoute
   '/contact': typeof ContactRoute
-  '/data-science': typeof DataScienceRoute
+  '/data-science': typeof DataScienceRouteWithChildren
   '/design': typeof DesignRoute
   '/photography': typeof PhotographyRoute
   '/portfolio': typeof PortfolioRoute
   '/store': typeof StoreRoute
+  '/data-science/$slug': typeof DataScienceSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/': typeof JournalIndexRoute
 }
@@ -149,6 +158,7 @@ export interface FileRouteTypes {
     | '/photography'
     | '/portfolio'
     | '/store'
+    | '/data-science/$slug'
     | '/journal/$slug'
     | '/journal/'
   fileRoutesByTo: FileRoutesByTo
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/photography'
     | '/portfolio'
     | '/store'
+    | '/data-science/$slug'
     | '/journal/$slug'
     | '/journal'
   id:
@@ -179,6 +190,7 @@ export interface FileRouteTypes {
     | '/photography'
     | '/portfolio'
     | '/store'
+    | '/data-science/$slug'
     | '/journal/$slug'
     | '/journal/'
   fileRoutesById: FileRoutesById
@@ -190,7 +202,7 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   BookminiRoute: typeof BookminiRoute
   ContactRoute: typeof ContactRoute
-  DataScienceRoute: typeof DataScienceRoute
+  DataScienceRoute: typeof DataScienceRouteWithChildren
   DesignRoute: typeof DesignRoute
   PhotographyRoute: typeof PhotographyRoute
   PortfolioRoute: typeof PortfolioRoute
@@ -278,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/data-science/$slug': {
+      id: '/data-science/$slug'
+      path: '/$slug'
+      fullPath: '/data-science/$slug'
+      preLoaderRoute: typeof DataScienceSlugRouteImport
+      parentRoute: typeof DataScienceRoute
+    }
     '/journal/': {
       id: '/journal/'
       path: '/journal'
@@ -295,6 +314,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DataScienceRouteChildren {
+  DataScienceSlugRoute: typeof DataScienceSlugRoute
+}
+
+const DataScienceRouteChildren: DataScienceRouteChildren = {
+  DataScienceSlugRoute: DataScienceSlugRoute,
+}
+
+const DataScienceRouteWithChildren = DataScienceRoute._addFileChildren(
+  DataScienceRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
@@ -302,7 +333,7 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   BookminiRoute: BookminiRoute,
   ContactRoute: ContactRoute,
-  DataScienceRoute: DataScienceRoute,
+  DataScienceRoute: DataScienceRouteWithChildren,
   DesignRoute: DesignRoute,
   PhotographyRoute: PhotographyRoute,
   PortfolioRoute: PortfolioRoute,

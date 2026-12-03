@@ -1,9 +1,30 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { Moon } from "lucide-react";
+import { Sun } from "lucide-react";
 import { footerNav, primaryNav, site } from "@/data/site";
 import { SocialIcons } from "./SocialIcons";
+import { useState, useEffect } from "react";
+
 
 export function SiteFooter() {
+  const [isDark, setIsDark] = useState(false);
+
+useEffect(() => {
+  setIsDark(document.documentElement.classList.contains("dark"));
+}, []);
+
+const toggleDarkMode = () => {
+  const next = !isDark;
+  setIsDark(next);
+  if (next) {
+    document.documentElement.classList.add("dark");
+    localStorage.setItem("theme", "dark");
+  } else {
+    document.documentElement.classList.remove("dark");
+    localStorage.setItem("theme", "light");
+  }
+};
+
   const year = new Date().getFullYear();
   const location = useLocation();
   
@@ -60,7 +81,21 @@ export function SiteFooter() {
             &copy; {year} {site.name}. All images and writing original to this practice.
           </p>
           <p className="inline-flex items-center gap-2">
-            <Moon className="size-4" aria-hidden="true" strokeWidth={1.5} />
+            <button
+  type="button"
+  onClick={toggleDarkMode}
+  className="inline-flex items-center gap-2 hover:text-foreground transition-colors cursor-pointer"
+  aria-label="Toggle dark mode"
+>
+  {isDark ? (
+    <Sun className="size-4" aria-hidden="true" strokeWidth={1.5} />
+  ) : (
+    <Moon className="size-4" aria-hidden="true" strokeWidth={1.5} />
+  )}
+  {/* <span>{site.signOff}</span> */}
+</button>
+
+            {/* <Moon className="size-4" aria-hidden="true" strokeWidth={1.5} /> */}
             {site.signOff}
           </p>
         </div>

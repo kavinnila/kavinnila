@@ -7,7 +7,7 @@ import bird from "@/assets/journal-bird.jpg";
 import digitalPaint from "@/assets/digital-painting.jpg";
 import frost from "@/assets/photo-frost.jpg";
 
-export type PostCategory = "Notes" | "Photography" | "Craft" | "Practice";
+export type PostCategory = "Notes" | "Photography" | "Writing" | "Practice" | "Poems";
 
 export type Post = {
   slug: string;
@@ -22,7 +22,7 @@ export type Post = {
   body: string[];
 };
 
-export const categories: PostCategory[] = ["Notes", "Photography", "Craft", "Practice"];
+export const categories: PostCategory[] = ["Notes", "Photography", "Writing", "Practice","Poems"];
 
 export const posts: Post[] = [
   {
@@ -72,7 +72,7 @@ export const posts: Post[] = [
     title: "The shape of a good margin",
     excerpt:
       "Everything I know about layout came from framing prints: the empty part is not empty, it is the instrument.",
-    category: "Craft",
+    category: "Writing",
     date: "2026-07-04",
     readingMinutes: 3,
     image: sketchbook,
@@ -112,7 +112,7 @@ export const posts: Post[] = [
     title: "Prints should outlive you",
     excerpt:
       "Paper, ink, mounting, storage. The unglamorous decisions that determine whether a picture exists in fifty years.",
-    category: "Craft",
+    category: "Writing",
     date: "2026-05-22",
     readingMinutes: 6,
     image:digitalPaint,
